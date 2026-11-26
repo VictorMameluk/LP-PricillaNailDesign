@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF7F5;
+  --color-blush-50: #FDF9F7;
+  --color-blush-100: #F6ECE7;
+  --color-blush-200: #EAD6CC;
+  --color-rosegold-300: #D8B0A0;
+  --color-rosegold-400: #C28C78;
+  --color-rosegold-500: #A86D59;
+  --color-rosegold-600: #8D5543;
+  --color-espresso-700: #5C4942;
+  --color-espresso-800: #3D2F2A;
+  --color-espresso-900: #261C19;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-espresso-800);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Efeito sutil de papel/seda no fundo editorial */
+.bg-silk {
+  background-color: #FAF7F5;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(246, 236, 231, 0.9) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(234, 214, 204, 0.45) 0px, transparent 45%),
+    radial-gradient(at 50% 90%, rgba(246, 236, 231, 0.7) 0px, transparent 55%);
+}
+
+/* Animação suave (Ken Burns) para a imagem de fundo do Hero */
+@keyframes heroFloat {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.2%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+}
+
+.hero-bg-animate {
+  animation: heroFloat 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-animate {
+    animation: none;
+  }
+}
+
+/* Cards flutuantes / orgânicos da galeria */
+.polaroid-card {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polaroid-card:hover {
+  transform: translateY(-8px) rotate(0deg) scale(1.02) !important;
+  z-index: 20;
+}

@@ -1,0 +1,68 @@
+---
+import { SITE } from '../data/site';
+import SocialIcons from './SocialIcons.astro';
+
+const whatsappHref = `${SITE.whatsappBaseUrl}?text=${encodeURIComponent('Olá Pricilla! Vim pelo site e gostaria de consultar horários disponíveis.')}`;
+---
+
+<header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-blush-200/70">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <!-- Logo + Marca -->
+    <a
+      href="#inicio"
+      class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-rosegold-500 rounded-full pr-2"
+      data-tracking="nav-logo"
+    >
+      <img
+        src="/images/logo.webp"
+        alt="Logo Pricilla Nail Designer"
+        width="52"
+        height="52"
+        class="w-12 h-12 sm:w-13 sm:h-13 rounded-full object-cover shadow-sm border border-blush-200 transition-transform duration-300 group-hover:scale-105"
+      />
+      <div class="leading-tight">
+        <span class="block font-editorial text-xl sm:text-2xl font-semibold text-espresso-900 tracking-wide">
+          Pricilla
+        </span>
+        <span class="block text-[11px] uppercase tracking-[0.22em] text-rosegold-600 font-medium">
+          Nail Designer
+        </span>
+      </div>
+    </a>
+
+    <!-- Navegação Desktop -->
+    <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-7 text-sm font-medium text-espresso-700">
+      <a href="#galeria" class="hover:text-rosegold-600 transition-colors" data-tracking="nav-galeria">Portfólio</a>
+      <a href="#servicos" class="hover:text-rosegold-600 transition-colors" data-tracking="nav-servicos">Serviços</a>
+      <a href="#diferenciais" class="hover:text-rosegold-600 transition-colors" data-tracking="nav-diferenciais">Diferenciais</a>
+      <a href="#biosseguranca" class="hover:text-rosegold-600 transition-colors" data-tracking="nav-biosseguranca">Cuidados</a>
+      <a href="#duvidas" class="hover:text-rosegold-600 transition-colors" data-tracking="nav-faq">Dúvidas</a>
+    </nav>
+
+    <!-- Ícones Oficiais WhatsApp & Instagram + CTA -->
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <a
+        href={SITE.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram oficial Pricilla Nail Designer"
+        data-tracking="header-instagram"
+        class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white border border-blush-200 text-[#E1306C] hover:bg-[#E1306C] hover:text-white hover:border-[#E1306C] shadow-xs transition-all duration-200"
+      >
+        <SocialIcons type="instagram" class="w-5 h-5" />
+      </a>
+
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Agendar pelo WhatsApp"
+        data-tracking="header-whatsapp"
+        class="inline-flex items-center gap-2 px-3.5 sm:px-4 h-10 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold shadow-xs transition-all duration-200"
+      >
+        <SocialIcons type="whatsapp" class="w-5 h-5 shrink-0" />
+        <span class="hidden sm:inline">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,225 @@
+---
+import { SITE } from '../data/site';
+import SocialIcons from './SocialIcons.astro';
+---
+
+<section id="agendar" class="py-20 sm:py-28 bg-blush-100/60 border-y border-blush-200/70">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Coluna de texto acolhedor -->
+      <div class="lg:col-span-5">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-rosegold-600 mb-3">
+          Pré-Agendamento Rápido
+        </span>
+        <h2 class="text-4xl sm:text-5xl font-semibold text-espresso-900 leading-tight">
+          Reserve o seu momento de cuidado
+        </h2>
+        <p class="mt-4 text-base text-espresso-700 leading-relaxed">
+          Preencha seus dados ao lado e envie sua mensagem. Aguardamos o seu contato para agendarmos
+          e confirmarmos o melhor dia e horário para melhor te atender.
+        </p>
+
+        <div class="mt-8 space-y-4 text-sm text-espresso-700">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-rosegold-600 border border-blush-200 text-xs font-bold shrink-0">1</span>
+            <p><strong class="text-espresso-900">Atendimento exclusivo:</strong> horário marcado e sem pressa no Setor dos Afonsos, Aparecida de Goiânia.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-rosegold-600 border border-blush-200 text-xs font-bold shrink-0">2</span>
+            <p><strong class="text-espresso-900">Avaliação personalizada:</strong> definimos juntas o formato, a técnica e o acabamento ideais para a sua unha.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulário -->
+      <div class="lg:col-span-7">
+        <form
+          id="pre-booking-form"
+          novalidate
+          data-whatsapp={SITE.whatsappNumber}
+          class="bg-white p-6 sm:p-8 rounded-3xl shadow-[0_18px_45px_-18px_rgba(92,73,66,0.18)] border border-blush-200/80 space-y-5"
+        >
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="nome" class="block text-sm font-medium text-espresso-800 mb-1.5">
+                Seu nome *
+              </label>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                required
+                autocomplete="name"
+                placeholder="Ex.: Mariana Silva"
+                class="w-full px-4 py-3 rounded-xl bg-blush-50/70 border border-blush-200 text-espresso-900 placeholder:text-espresso-700/45 focus:outline-none focus:ring-2 focus:ring-rosegold-400 focus:border-rosegold-400 transition"
+              />
+            </div>
+
+            <div>
+              <label for="whatsapp" class="block text-sm font-medium text-espresso-800 mb-1.5">
+                Seu WhatsApp *
+              </label>
+              <input
+                type="tel"
+                id="whatsapp"
+                name="whatsapp"
+                required
+                autocomplete="tel"
+                placeholder="(62) 99999-9999"
+                class="w-full px-4 py-3 rounded-xl bg-blush-50/70 border border-blush-200 text-espresso-900 placeholder:text-espresso-700/45 focus:outline-none focus:ring-2 focus:ring-rosegold-400 focus:border-rosegold-400 transition"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="servico" class="block text-sm font-medium text-espresso-800 mb-1.5">
+                Serviço desejado *
+              </label>
+              <select
+                id="servico"
+                name="servico"
+                required
+                class="w-full px-4 py-3 rounded-xl bg-blush-50/70 border border-blush-200 text-espresso-900 focus:outline-none focus:ring-2 focus:ring-rosegold-400 focus:border-rosegold-400 transition"
+              >
+                <option value="">Selecione um serviço</option>
+                <option value="Unha de Fibra de Vidro">Unha de Fibra de Vidro</option>
+                <option value="Blindagem de Unhas">Blindagem de Unhas</option>
+                <option value="Esmaltação em Gel">Esmaltação em Gel</option>
+                <option value="Manutenção / Troca de Formato">Manutenção / Troca de Formato</option>
+                <option value="Quero uma avaliação para escolher">Quero uma avaliação para escolher</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="formato" class="block text-sm font-medium text-espresso-800 mb-1.5">
+                Formato preferido (opcional)
+              </label>
+              <select
+                id="formato"
+                name="formato"
+                class="w-full px-4 py-3 rounded-xl bg-blush-50/70 border border-blush-200 text-espresso-900 focus:outline-none focus:ring-2 focus:ring-rosegold-400 focus:border-rosegold-400 transition"
+              >
+                <option value="Ainda vou decidir no studio">Ainda vou decidir no studio</option>
+                <option value="Amendoada (Almond)">Amendoada (Almond)</option>
+                <option value="Quadrada (Square)">Quadrada (Square)</option>
+                <option value="Trocar de Amendoada para Quadrada">Trocar de Amendoada para Quadrada</option>
+                <option value="Natural / Curta">Natural / Curta</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="periodo" class="block text-sm font-medium text-espresso-800 mb-1.5">
+              Melhor período para você
+            </label>
+            <input
+              type="text"
+              id="periodo"
+              name="periodo"
+              placeholder="Ex.: Sexta à tarde ou Sábado pela manhã"
+              class="w-full px-4 py-3 rounded-xl bg-blush-50/70 border border-blush-200 text-espresso-900 placeholder:text-espresso-700/45 focus:outline-none focus:ring-2 focus:ring-rosegold-400 focus:border-rosegold-400 transition"
+            />
+          </div>
+
+          <!-- Feedback visual -->
+          <div id="form-feedback" role="status" aria-live="polite" class="hidden text-sm rounded-xl px-4 py-3"></div>
+
+          <button
+            type="submit"
+            id="form-submit-btn"
+            data-tracking="cta-form-submit"
+            class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-rosegold-500 hover:bg-rosegold-600 text-white font-semibold text-base shadow-sm transition-all cursor-pointer disabled:opacity-60"
+          >
+            <SocialIcons type="whatsapp" class="w-5 h-5" />
+            <span>Enviar Pré-Agendamento no WhatsApp</span>
+          </button>
+
+          <p class="text-xs text-center text-espresso-700/75">
+            Sem compromisso imediato. Confirmamos a disponibilidade diretamente pelo WhatsApp.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('pre-booking-form') as HTMLFormElement | null;
+  const feedback = document.getElementById('form-feedback');
+  const submitBtn = document.getElementById('form-submit-btn') as HTMLButtonElement | null;
+
+  if (form && feedback && submitBtn) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const data = new FormData(form);
+      const nome = String(data.get('nome') || '').trim();
+      const whatsapp = String(data.get('whatsapp') || '').trim();
+      const servico = String(data.get('servico') || '').trim();
+      const formato = String(data.get('formato') || '').trim();
+      const periodo = String(data.get('periodo') || '').trim();
+
+      const phoneDigits = whatsapp.replace(/\D/g, '');
+
+      if (nome.length < 2) {
+        showFeedback('Por favor, informe o seu nome.', 'error');
+        return;
+      }
+
+      if (phoneDigits.length < 10 || phoneDigits.length > 13) {
+        showFeedback('Por favor, informe um número de WhatsApp válido com DDD.', 'error');
+        return;
+      }
+
+      if (!servico) {
+        showFeedback('Por favor, selecione o serviço desejado.', 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      showFeedback('Preparando seu pré-agendamento e abrindo o WhatsApp...', 'loading');
+
+      // Dispara evento tipado no dataLayer
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'generate_lead',
+        lead_source: 'pre_booking_form',
+        service_selected: servico,
+        nail_shape: formato,
+      });
+
+      const targetPhone = form.dataset.whatsapp || '5562999999999';
+      const lines = [
+        `Olá Pricilla! Gostaria de fazer um pré-agendamento pelo site ✨`,
+        ``,
+        `*Nome:* ${nome}`,
+        `*WhatsApp:* ${whatsapp}`,
+        `*Serviço:* ${servico}`,
+        `*Formato:* ${formato}`,
+        periodo ? `*Melhor período:* ${periodo}` : '',
+      ].filter(Boolean);
+
+      const url = `https://wa.me/${targetPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+      setTimeout(() => {
+        showFeedback('Tudo pronto! Seu WhatsApp foi aberto com a mensagem preenchida.', 'success');
+        submitBtn.disabled = false;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }, 450);
+    });
+  }
+
+  function showFeedback(message: string, type: 'error' | 'loading' | 'success') {
+    if (!feedback) return;
+    feedback.textContent = message;
+    feedback.className = 'text-sm rounded-xl px-4 py-3 font-medium ';
+    if (type === 'error') {
+      feedback.className += 'bg-red-50 text-red-800 border border-red-200';
+    } else if (type === 'loading') {
+      feedback.className += 'bg-blush-100 text-espresso-800 border border-blush-200';
+    } else {
+      feedback.className += 'bg-emerald-50 text-emerald-800 border border-emerald-200';
+    }
+  }
+</script>

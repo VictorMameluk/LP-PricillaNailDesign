@@ -1,0 +1,274 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import PortfolioShowcase from '../components/PortfolioShowcase.astro';
+import PreBookingForm from '../components/PreBookingForm.astro';
+import Footer from '../components/Footer.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import { SITE, SERVICES, FAQS } from '../data/site';
+
+const heroWhatsapp = `${SITE.whatsappBaseUrl}?text=${encodeURIComponent('Olá Pricilla! Vim pelo site e gostaria de agendar um horário no studio.')}`;
+---
+
+<Layout>
+  <Header />
+
+  <main id="inicio">
+    <!-- DOBRA 1: HERO EDITORIAL COM IMAGEM AO FUNDO + PARALLAX -->
+    <section class="relative isolate min-h-[82vh] flex items-center py-20 sm:py-28 overflow-hidden">
+      <!-- Imagem de fundo com parallax e animação suave -->
+      <div
+        class="absolute inset-0 z-0 overflow-hidden pointer-events-none"
+        data-parallax="0.28"
+        aria-hidden="true"
+      >
+        <img
+          src="/images/unha4.webp"
+          alt=""
+          width="900"
+          height="1200"
+          fetchpriority="high"
+          class="w-full h-[120%] -top-[10%] relative object-cover object-[65%_center] hero-bg-animate"
+        />
+        <!-- Véu editorial claro para contraste no texto e nitidez na imagem -->
+        <div class="absolute inset-0 bg-gradient-to-r from-ivory/92 via-ivory/68 to-ivory/15"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-ivory via-transparent to-ivory/25"></div>
+      </div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+        <div class="max-w-2xl text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-xs border border-blush-200 text-xs font-medium text-rosegold-600 shadow-2xs mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-rosegold-400"></span>
+            <span>Setor dos Afonsos • Aparecida de Goiânia</span>
+          </div>
+
+          <h1 class="text-5xl sm:text-6xl lg:text-[4rem] font-semibold text-espresso-900 leading-[1.06] tracking-tight">
+            Unhas construídas sob medida para a <span class="italic text-rosegold-500">leveza</span> das suas mãos
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-espresso-800/90 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Unha de Fibra, Blindagem e Esmaltação em Gel com acabamento delicado, cutilagem que respeita a saúde da sua pele
+            e a liberdade de trocar o formato sempre que desejar — sem aspecto artificial.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a
+              href="#galeria"
+              data-tracking="cta-hero-portfolio"
+              class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-rosegold-500 hover:bg-rosegold-600 text-white text-sm font-semibold shadow-sm transition-colors"
+            >
+              Ver Portfólio
+            </a>
+            <a
+              href={heroWhatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-tracking="cta-hero-whatsapp"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/95 hover:bg-white text-espresso-800 border border-blush-200 text-sm font-semibold shadow-2xs transition-colors"
+            >
+              <SocialIcons type="whatsapp" class="w-4 h-4 text-[#25D366]" />
+              <span>Agendar pelo WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Selos de confiança sutis -->
+          <div class="mt-10 pt-7 border-t border-blush-200/90 grid grid-cols-3 gap-4 text-center lg:text-left max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-editorial text-2xl font-semibold text-espresso-900">100%</p>
+              <p class="text-xs text-espresso-700 mt-0.5">Materiais esterilizados</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl font-semibold text-espresso-900">Sob medida</p>
+              <p class="text-xs text-espresso-700 mt-0.5">Troca de formato</p>
+            </div>
+            <div>
+              <p class="font-editorial text-2xl font-semibold text-espresso-900">Cutilagem</p>
+              <p class="text-xs text-espresso-700 mt-0.5">Técnica e segura</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOBRA 2: PORTFÓLIO ORGÂNICO / CARDS FLUTUANTES -->
+    <PortfolioShowcase />
+
+    <!-- DOBRA 3: SERVIÇOS & ESPECIALIDADES -->
+    <section id="servicos" class="py-20 sm:py-28 bg-white/80 border-y border-blush-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-rosegold-600 mb-3">
+            O Que Fazemos
+          </span>
+          <h2 class="text-4xl sm:text-5xl font-semibold text-espresso-900 leading-tight">
+            Construir, reforçar e valorizar suas unhas
+          </h2>
+          <p class="mt-4 text-base text-espresso-700 leading-relaxed">
+            Nenhuma técnica serve igual para todas as mãos. Antes de começar, avaliamos a sua unha natural,
+            a sua rotina e o resultado que você deseja.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          {SERVICES.map((service) => (
+            <article class="flex flex-col justify-between bg-ivory/75 p-7 rounded-3xl border border-blush-200/80 shadow-2xs hover:shadow-md transition-shadow">
+              <div>
+                <span class="inline-block px-3 py-1 rounded-full bg-blush-100 text-rosegold-600 text-[11px] font-semibold uppercase tracking-wider">
+                  {service.badge}
+                </span>
+                <h3 class="mt-4 text-3xl font-semibold text-espresso-900">
+                  {service.title}
+                </h3>
+                <p class="mt-3 text-sm text-espresso-700 leading-relaxed">
+                  {service.description}
+                </p>
+
+                <ul class="mt-5 space-y-2.5 text-sm text-espresso-800">
+                  {service.highlights.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-rosegold-400 shrink-0"></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="mt-7 pt-5 border-t border-blush-200/70">
+                <a
+                  href="#agendar"
+                  data-tracking={`cta-service-${service.id}`}
+                  class="inline-flex items-center text-sm font-semibold text-rosegold-600 hover:text-espresso-900 transition-colors"
+                >
+                  Consultar horário para este serviço →
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- DOBRA 4: DIFERENCIAIS (CUTILAGEM TÉCNICA + TROCA DE FORMATO) -->
+    <section id="diferenciais" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5">
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-rosegold-600 mb-3">
+              Nossos Diferenciais
+            </span>
+            <h2 class="text-4xl sm:text-5xl font-semibold text-espresso-900 leading-tight">
+              Detalhes técnicos que você sente no conforto e vê no espelho
+            </h2>
+            <p class="mt-4 text-base text-espresso-700 leading-relaxed">
+              Quem olha uma unha bem feita vê apenas a beleza do resultado. Mas por trás de cada acabamento existem
+              escolhas técnicas que garantem conforto, saúde e liberdade para mudar de estilo.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Diferencial 1: Troca de Formato -->
+            <div class="bg-white p-7 rounded-3xl border border-blush-200/80 shadow-xs">
+              <div class="w-11 h-11 rounded-2xl bg-blush-100 text-rosegold-600 flex items-center justify-center font-editorial text-2xl font-bold mb-4">
+                01
+              </div>
+              <h3 class="text-2xl font-semibold text-espresso-900">
+                Troca de Formato Sob Medida
+              </h3>
+              <p class="mt-2.5 text-sm text-espresso-700 leading-relaxed">
+                Enjoou da unha amendoada e quer migrar para a quadrada (ou o contrário)? Fazemos a transição
+                estrutural com simetria, respeitando o formato dos seus dedos sem precisar recomeçar do zero quando possível.
+              </p>
+            </div>
+
+            <!-- Diferencial 2: Cutilagem Técnica -->
+            <div class="bg-white p-7 rounded-3xl border border-blush-200/80 shadow-xs">
+              <div class="w-11 h-11 rounded-2xl bg-blush-100 text-rosegold-600 flex items-center justify-center font-editorial text-2xl font-bold mb-4">
+                02
+              </div>
+              <h3 class="text-2xl font-semibold text-espresso-900">
+                Cutilagem Segura e Limpa
+              </h3>
+              <p class="mt-2.5 text-sm text-espresso-700 leading-relaxed">
+                Antes de cortar, fazemos a leitura do seu tipo de cutícula. Removemos apenas o excesso de pele morta,
+                preservando a cutícula viva para evitar dor, vermelhidão ou peles levantando dias depois.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOBRA 5: BIOSSEGURANÇA & CUIDADO -->
+    <section id="biosseguranca" class="py-16 sm:py-24 bg-white/85 border-t border-blush-200/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-blush-50/90 rounded-3xl p-8 sm:p-12 border border-blush-200/80">
+          <div class="max-w-2xl">
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-rosegold-600 mb-2">
+              Biossegurança em Primeiro Lugar
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-semibold text-espresso-900 leading-tight">
+              Cuidado que você percebe assim que senta na cadeira
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-espresso-700 leading-relaxed">
+              Beleza só faz sentido quando caminha junto com a sua saúde. Cada atendimento segue rotinas rígidas de higiene:
+            </p>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+            <div class="bg-white p-5 rounded-2xl border border-blush-200/70">
+              <p class="font-semibold text-espresso-900 mb-1.5">Instrumentos Esterilizados</p>
+              <p class="text-espresso-700 leading-relaxed">
+                Alicates e espátulas metálicas são limpos, esterilizados e mantidos em embalagens lacradas até o momento do seu atendimento.
+              </p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-blush-200/70">
+              <p class="font-semibold text-espresso-900 mb-1.5">Itens Descartáveis</p>
+              <p class="text-espresso-700 leading-relaxed">
+                Lixas, palitos e luvas seguem o princípio de uso único ou individual, e a bancada é higienizada a cada troca de cliente.
+              </p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-blush-200/70">
+              <p class="font-semibold text-espresso-900 mb-1.5">Avaliação de Saúde</p>
+              <p class="text-espresso-700 leading-relaxed">
+                Produtos de procedência dentro da validade e atenção prévia a alergias ou sensibilidades antes de iniciar qualquer procedimento.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOBRA 6: FORMULÁRIO DE PRÉ-AGENDAMENTO -->
+    <PreBookingForm />
+
+    <!-- DOBRA 7: FAQ (QUEBRA DE OBJEÇÕES) -->
+    <section id="duvidas" class="py-20 sm:py-28">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-rosegold-600 mb-3">
+            Dúvidas Frequentes
+          </span>
+          <h2 class="text-4xl sm:text-5xl font-semibold text-espresso-900">
+            Tudo o que você precisa saber antes de agendar
+          </h2>
+        </div>
+
+        <div class="space-y-3.5">
+          {FAQS.map((faq) => (
+            <details class="group bg-white rounded-2xl border border-blush-200/80 px-6 py-5 shadow-2xs">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-espresso-900 text-base">
+                <span>{faq.q}</span>
+                <span class="text-rosegold-500 text-xl leading-none transition-transform duration-200 group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3.5 text-sm text-espresso-700 leading-relaxed pr-6">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

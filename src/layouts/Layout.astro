@@ -1,0 +1,120 @@
+---
+import '../styles/global.css';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Pricilla Nail Designer | Unha de Fibra, Blindagem e Esmaltação em Gel em Aparecida de Goiânia',
+  description = 'Especialista em Unha de Fibra de Vidro, Blindagem, Esmaltação em Gel, cutilagem técnica e troca de formato no Setor dos Afonsos, Aparecida de Goiânia. Conheça o portfólio e agende pelo WhatsApp.',
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  name: SITE.brandName,
+  description,
+  image: new URL('/images/unha1.webp', Astro.site).toString(),
+  logo: new URL('/images/logo.webp', Astro.site).toString(),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Aparecida de Goiânia',
+    addressRegion: 'GO',
+    streetAddress: 'Setor dos Afonsos',
+    addressCountry: 'BR',
+  },
+  sameAs: [SITE.instagramUrl],
+};
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Favicon da Logo -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL('/images/unha1.webp', Astro.site).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fontes Google (otimizadas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Dados Estruturados SEO Local -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-silk text-espresso-800 antialiased selection:bg-blush-200 selection:text-espresso-900">
+    <slot />
+
+    <!-- Camada de Rastreamento (DataLayer Contract) -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+
+      document.addEventListener('click', function (event) {
+        var el = event.target && event.target.closest ? event.target.closest('[data-tracking]') : null;
+        if (!el) return;
+
+        var trackingId = el.getAttribute('data-tracking');
+        var href = el.getAttribute('href') || '';
+        var isWhatsapp = href.indexOf('wa.me') !== -1 || trackingId.indexOf('whatsapp') !== -1;
+        var isInstagram = href.indexOf('instagram.com') !== -1 || trackingId.indexOf('instagram') !== -1;
+
+        window.dataLayer.push({
+          event: isWhatsapp ? 'whatsapp_click' : isInstagram ? 'instagram_click' : 'cta_click',
+          tracking_id: trackingId,
+          element_text: (el.textContent || '').trim().slice(0, 60),
+          destination_url: href || 'internal',
+        });
+      });
+
+      // Efeito Parallax leve ao navegar pelo site (respeita prefers-reduced-motion)
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var parallaxEls = document.querySelectorAll('[data-parallax]');
+        if (parallaxEls.length > 0) {
+          var ticking = false;
+          var updateParallax = function () {
+            var scrollY = window.scrollY || window.pageYOffset;
+            parallaxEls.forEach(function (el) {
+              var speed = parseFloat(el.getAttribute('data-parallax') || '0.2');
+              var rect = el.parentElement ? el.parentElement.getBoundingClientRect() : el.getBoundingClientRect();
+              if (rect.bottom >= -150 && rect.top <= window.innerHeight + 150) {
+                var offset = scrollY * speed;
+                el.style.transform = 'translate3d(0, ' + offset.toFixed(1) + 'px, 0)';
+              }
+            });
+            ticking = false;
+          };
+
+          window.addEventListener('scroll', function () {
+            if (!ticking) {
+              window.requestAnimationFrame(updateParallax);
+              ticking = true;
+            }
+          }, { passive: true });
+        }
+      }
+    </script>
+  </body>
+</html>

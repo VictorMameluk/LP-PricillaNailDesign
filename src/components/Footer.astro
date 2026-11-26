@@ -1,0 +1,82 @@
+---
+import { SITE } from '../data/site';
+import SocialIcons from './SocialIcons.astro';
+
+const whatsappHref = `${SITE.whatsappBaseUrl}?text=${encodeURIComponent('Olá Pricilla! Vim pelo site e gostaria de agendar um horário.')}`;
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-white border-t border-blush-200/80 pt-16 pb-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-blush-200/70">
+      <!-- Marca -->
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3.5">
+          <img
+            src="/images/logo.webp"
+            alt="Logo Pricilla Nail Designer"
+            width="56"
+            height="56"
+            loading="lazy"
+            class="w-14 h-14 rounded-full object-cover border border-blush-200 shadow-xs"
+          />
+          <div>
+            <p class="font-editorial text-2xl font-semibold text-espresso-900">Pricilla</p>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-rosegold-600 font-medium">Nail Designer</p>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-espresso-700 leading-relaxed max-w-sm">
+          Especialista em Unha de Fibra, Blindagem, Esmaltação em Gel, cutilagem técnica e troca de formato.
+          Cada atendimento é um projeto pensado sob medida para a saúde e beleza das suas mãos.
+        </p>
+      </div>
+
+      <!-- Localização -->
+      <div class="md:col-span-3">
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-rosegold-600 mb-4">
+          Onde Atendemos
+        </h3>
+        <p class="text-sm text-espresso-800 font-medium">Setor dos Afonsos</p>
+        <p class="text-sm text-espresso-700">Aparecida de Goiânia — GO</p>
+        <p class="mt-3 text-xs text-espresso-700/80">
+          Atendimento exclusivo para clientes finais com hora marcada.
+        </p>
+      </div>
+
+      <!-- Redes Sociais em Evidência -->
+      <div class="md:col-span-4">
+        <h3 class="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-rosegold-600 mb-4">
+          Fale Conosco & Acompanhe
+        </h3>
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-tracking="footer-whatsapp"
+            class="inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-[#25D366]/10 hover:bg-[#25D366] text-[#178A42] hover:text-white border border-[#25D366]/30 text-sm font-semibold transition-all"
+          >
+            <SocialIcons type="whatsapp" class="w-5 h-5 shrink-0" />
+            <span>WhatsApp: {SITE.whatsappDisplay}</span>
+          </a>
+
+          <a
+            href={SITE.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-tracking="footer-instagram"
+            class="inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-[#E1306C]/10 hover:bg-[#E1306C] text-[#C12257] hover:text-white border border-[#E1306C]/25 text-sm font-semibold transition-all"
+          >
+            <SocialIcons type="instagram" class="w-5 h-5 shrink-0" />
+            <span>Instagram: {SITE.instagramHandle}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espresso-700/75">
+      <p>© {year} Pricilla Nail Designer. Todos os direitos reservados.</p>
+      <p>Setor dos Afonsos, Aparecida de Goiânia — GO</p>
+    </div>
+  </div>
+</footer>
