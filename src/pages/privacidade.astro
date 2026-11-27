@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+---
+
+<Layout
+  title="Política de Privacidade | Pricilla Nail Designer"
+  description="Saiba como a Pricilla Nail Designer trata seus dados pessoais em conformidade com a LGPD."
+>
+  <Header />
+
+  <main class="py-16 sm:py-24 px-4">
+    <article class="max-w-3xl mx-auto bg-white p-8 sm:p-12 rounded-3xl border border-blush-200/80 shadow-xs space-y-6 text-sm sm:text-base text-espresso-700 leading-relaxed">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-rosegold-600">LGPD & Transparência</span>
+        <h1 class="mt-2 text-4xl sm:text-5xl font-semibold text-espresso-900">Política de Privacidade</h1>
+        <p class="mt-2 text-xs text-espresso-700/70">Última atualização: Novembro de 2026</p>
+      </div>
+
+      <p>
+        A <strong>{SITE.brandName}</strong> respeita a sua privacidade e está comprometida com a proteção dos dados
+        pessoais informados por você ao navegar em nosso site, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).
+      </p>
+
+      <h2 class="text-2xl font-semibold text-espresso-900 pt-2">1. Dados coletados</h2>
+      <p>
+        Ao preencher o formulário de pré-agendamento, coletamos apenas as informações que você fornece voluntariamente
+        (nome, número de WhatsApp, serviço desejado, formato preferido e período de preferência) exclusivamente para
+        iniciar o seu atendimento pelo WhatsApp. Não armazenamos esses dados em banco de dados público nem os vendemos ou
+        compartilhamos com terceiros.
+      </p>
+
+      <h2 class="text-2xl font-semibold text-espresso-900 pt-2">2. Cookies e estatísticas</h2>
+      <p>
+        Utilizamos cookies essenciais para lembrar a sua preferência de consentimento e, somente caso você aceite,
+        ferramentas de análise de acesso (como o Google Analytics) para entender quais seções do site são mais úteis
+        para nossas clientes. Você pode recusar ou limpar os cookies a qualquer momento nas configurações do seu navegador.
+      </p>
+
+      <h2 class="text-2xl font-semibold text-espresso-900 pt-2">3. Seus direitos e contato</h2>
+      <p>
+        Você pode solicitar informações, atualização ou exclusão de qualquer dado enviado em nossos canais de atendimento
+        a qualquer momento entrando em contato pelo WhatsApp <strong>{SITE.whatsappDisplay}</strong>.
+      </p>
+
+      <div class="pt-4">
+        <a href="/" class="text-sm font-semibold text-rosegold-600 hover:text-espresso-900 transition-colors">
+          ← Voltar para a página inicial
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

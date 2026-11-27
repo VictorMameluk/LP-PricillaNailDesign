@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+---
+
+<Layout
+  title="Termos de Uso | Pricilla Nail Designer"
+  description="Termos de uso do site oficial da Pricilla Nail Designer em Aparecida de Goiânia."
+>
+  <Header />
+
+  <main class="py-16 sm:py-24 px-4">
+    <article class="max-w-3xl mx-auto bg-white p-8 sm:p-12 rounded-3xl border border-blush-200/80 shadow-xs space-y-6 text-sm sm:text-base text-espresso-700 leading-relaxed">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-rosegold-600">Informações Gerais</span>
+        <h1 class="mt-2 text-4xl sm:text-5xl font-semibold text-espresso-900">Termos de Uso</h1>
+        <p class="mt-2 text-xs text-espresso-700/70">Última atualização: Novembro de 2026</p>
+      </div>
+
+      <p>
+        Ao acessar o site da <strong>{SITE.brandName}</strong>, você concorda com os termos descritos abaixo.
+      </p>
+
+      <h2 class="text-2xl font-semibold text-espresso-900 pt-2">1. Finalidade do site</h2>
+      <p>
+        Este site tem caráter informativo e de portfólio, apresentando os serviços de Unha de Fibra, Blindagem,
+        Esmaltação em Gel, cutilagem técnica e troca de formato realizados no {SITE.location}, além de facilitar o
+        pré-agendamento via WhatsApp.
+      </p>
+
+      <h2 class="text-2xl font-semibold text-espresso-900 pt-2">2. Agendamentos e avaliações</h2>
+      <p>
+        O envio do formulário de pré-agendamento não garante automaticamente a reserva do horário. A confirmação
+        definitiva de data, horário, valores e endereço exato do studio é feita diretamente pelo WhatsApp oficial
+        ({SITE.whatsappDisplay}).
+      </p>
+
+      <h2 class="text-2xl font-semibold text-espresso-900 pt-2">3. Direitos autorais</h2>
+      <p>
+        Todas as fotografias de trabalhos, marca, monograma e textos exibidos neste site pertencem à {SITE.brandName},
+        não sendo permitida a reprodução comercial sem autorização prévia.
+      </p>
+
+      <div class="pt-4">
+        <a href="/" class="text-sm font-semibold text-rosegold-600 hover:text-espresso-900 transition-colors">
+          ← Voltar para a página inicial
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

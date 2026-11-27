@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import { SITE } from '../data/site';
+
+const whatsappHref = `${SITE.whatsappBaseUrl}?text=${encodeURIComponent('Olá Pricilla! Acabei de enviar meu pré-agendamento pelo site.')}`;
+---
+
+<Layout
+  title="Pré-Agendamento Enviado | Pricilla Nail Designer"
+  description="Recebemos seu interesse! Aguardamos o seu contato no WhatsApp para confirmarmos o melhor dia e horário no studio."
+  noindex={true}
+>
+  <Header />
+
+  <main class="min-h-[70vh] flex items-center justify-center py-20 px-4">
+    <div class="max-w-xl mx-auto text-center bg-white/95 p-10 sm:p-12 rounded-3xl border border-blush-200/80 shadow-xs">
+      <div class="w-14 h-14 mx-auto rounded-full bg-blush-100 border border-blush-200 flex items-center justify-center text-rosegold-600 text-2xl mb-5">
+        ✓
+      </div>
+      <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-rosegold-600 mb-2">
+        Obrigada pelo contato
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-semibold text-espresso-900 leading-tight">
+        Pré-agendamento pronto no WhatsApp!
+      </h1>
+      <p class="mt-4 text-base text-espresso-700 leading-relaxed">
+        Aguardamos a sua mensagem no WhatsApp para agendarmos e confirmarmos o melhor dia e horário para melhor te atender.
+        Caso a janela não tenha aberto automaticamente, basta clicar no botão abaixo.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-tracking="cta-obrigado-whatsapp"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-semibold shadow-sm transition-colors"
+        >
+          <SocialIcons type="whatsapp" class="w-5 h-5" />
+          <span>Abrir WhatsApp novamente</span>
+        </a>
+        <a
+          href="/"
+          data-tracking="cta-obrigado-home"
+          class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white hover:bg-blush-50 text-espresso-800 border border-blush-200 text-sm font-semibold transition-colors"
+        >
+          Voltar ao site
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import { SITE } from '../data/site';
+
+const whatsappHref = `${SITE.whatsappBaseUrl}?text=${encodeURIComponent('Olá Pricilla! Vim pelo site e gostaria de agendar um horário.')}`;
+---
+
+<Layout
+  title="Página não encontrada | Pricilla Nail Designer"
+  description="A página que você tentou acessar não foi encontrada. Volte ao início para conhecer o portfólio da Pricilla Nail Designer."
+  noindex={true}
+>
+  <Header />
+
+  <main class="min-h-[70vh] flex items-center justify-center py-20 px-4">
+    <div class="max-w-lg mx-auto text-center bg-white/90 p-10 sm:p-12 rounded-3xl border border-blush-200/80 shadow-xs">
+      <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-rosegold-600 mb-3">
+        Erro 404
+      </span>
+      <h1 class="text-5xl sm:text-6xl font-semibold text-espresso-900 leading-tight">
+        Ops! Página não encontrada
+      </h1>
+      <p class="mt-4 text-base text-espresso-700 leading-relaxed">
+        O endereço que você acessou pode ter sido movido ou não existe mais. Mas você pode voltar à página
+        inicial para ver nosso portfólio ou falar conosco direto no WhatsApp.
+      </p>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <a
+          href="/"
+          data-tracking="cta-404-home"
+          class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-rosegold-500 hover:bg-rosegold-600 text-white text-sm font-semibold shadow-sm transition-colors"
+        >
+          Voltar para o início
+        </a>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-tracking="cta-404-whatsapp"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-blush-50 text-espresso-800 border border-blush-200 text-sm font-semibold transition-colors"
+        >
+          <SocialIcons type="whatsapp" class="w-4 h-4 text-[#25D366]" />
+          <span>Falar no WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

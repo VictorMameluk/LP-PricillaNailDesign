@@ -1,15 +1,19 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../data/site';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const {
   title = 'Pricilla Nail Designer | Unha de Fibra, Blindagem e Esmaltação em Gel em Aparecida de Goiânia',
   description = 'Especialista em Unha de Fibra de Vidro, Blindagem, Esmaltação em Gel, cutilagem técnica e troca de formato no Setor dos Afonsos, Aparecida de Goiânia. Conheça o portfólio e agende pelo WhatsApp.',
+  noindex = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
@@ -39,19 +43,24 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Favicon da Logo -->
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
 
-    <!-- Open Graph / Redes Sociais -->
+    <!-- Open Graph / Redes Sociais (WhatsApp, Instagram, Facebook) -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.brandName} />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={new URL('/images/unha1.webp', Astro.site).toString()} />
+    <meta property="og:image" content={new URL('/images/unha4.webp', Astro.site).toString()} />
+    <meta property="og:image:width" content="900" />
+    <meta property="og:image:height" content="1200" />
+    <meta property="og:image:alt" content="Pricilla Nail Designer — Unha de Fibra, Blindagem e Esmaltação em Gel" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Fontes Google (otimizadas) -->
@@ -67,6 +76,8 @@ const jsonLd = {
   </head>
   <body class="bg-silk text-espresso-800 antialiased selection:bg-blush-200 selection:text-espresso-900">
     <slot />
+    <FloatingWhatsApp />
+    <CookieBanner />
 
     <!-- Camada de Rastreamento (DataLayer Contract) -->
     <script is:inline>

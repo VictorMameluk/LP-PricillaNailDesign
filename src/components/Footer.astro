@@ -6,7 +6,7 @@ const whatsappHref = `${SITE.whatsappBaseUrl}?text=${encodeURIComponent('Olá Pr
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-white border-t border-blush-200/80 pt-16 pb-10">
+<footer class="bg-white border-t border-blush-200/80 pt-16 pb-24 md:pb-10">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-blush-200/70">
       <!-- Marca -->
@@ -75,7 +75,15 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-espresso-700/75">
-      <p>© {year} Pricilla Nail Designer. Todos os direitos reservados.</p>
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1">
+        <p>© {year} Pricilla Nail Designer. Todos os direitos reservados.</p>
+        <a href="/privacidade" class="hover:text-rosegold-600 underline-offset-2 hover:underline transition-colors">
+          Política de Privacidade
+        </a>
+        <a href="/termos" class="hover:text-rosegold-600 underline-offset-2 hover:underline transition-colors">
+          Termos de Uso
+        </a>
+      </div>
       <p>Desenvolvido por <span class="font-semibold text-espresso-800">VM Studios</span></p>
     </div>
   </div>

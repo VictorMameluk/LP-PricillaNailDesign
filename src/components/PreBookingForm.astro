@@ -178,6 +178,8 @@ import SocialIcons from './SocialIcons.astro';
       }
 
       submitBtn.disabled = true;
+      const originalBtnHtml = submitBtn.innerHTML;
+      submitBtn.innerHTML = `<span class="inline-block w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" aria-hidden="true"></span><span>Carregando...</span>`;
       showFeedback('Preparando seu pré-agendamento e abrindo o WhatsApp...', 'loading');
 
       // Dispara evento tipado no dataLayer
@@ -203,10 +205,12 @@ import SocialIcons from './SocialIcons.astro';
       const url = `https://wa.me/${targetPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
 
       setTimeout(() => {
-        showFeedback('Tudo pronto! Seu WhatsApp foi aberto com a mensagem preenchida.', 'success');
-        submitBtn.disabled = false;
+        showFeedback('Tudo pronto! Redirecionando para o WhatsApp...', 'success');
         window.open(url, '_blank', 'noopener,noreferrer');
-      }, 450);
+        submitBtn.innerHTML = originalBtnHtml;
+        submitBtn.disabled = false;
+        window.location.href = '/obrigado';
+      }, 500);
     });
   }
 
