@@ -3,11 +3,11 @@ export const SITE = {
   monogram: 'PV',
   tagline: 'Unhas pensadas sob medida para a beleza natural das suas mãos.',
   location: 'Setor dos Afonsos, Aparecida de Goiânia - GO',
-  whatsappNumber: '5562999999999', // Substituir pelo número real com DDI + DDD
-  whatsappDisplay: '(62) 99999-9999',
+  whatsappNumber: '5562982419823',
+  whatsappDisplay: '(62) 98241-9823',
   instagramHandle: '@pricillanaildesigner', // Substituir pelo @ real
   instagramUrl: 'https://instagram.com/pricillanaildesigner',
-  whatsappBaseUrl: 'https://wa.me/5562999999999',
+  whatsappBaseUrl: 'https://wa.me/5562982419823',
 };
 
 export interface PortfolioItem {
